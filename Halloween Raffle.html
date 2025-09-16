@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halloween Raffle Flyer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Butcherman&family=Nosifer&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1a0033, #330066, #4d0080, #1a0033);
+            background-size: 400% 400%;
+            animation: backgroundShift 8s ease-in-out infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        @keyframes backgroundShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .flyer {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 4px solid #ff6b35;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 
+                0 20px 40px rgba(255, 107, 53, 0.3),
+                inset 0 2px 0 rgba(255, 255, 255, 0.1),
+                0 0 50px rgba(255, 107, 53, 0.2);
+            overflow: hidden;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+        
+        .flyer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255, 107, 53, 0.1), transparent);
+            animation: rotate 20s linear infinite;
+            z-index: -1;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .title {
+            font-family: Impact, 'Arial Black', sans-serif;
+            font-size: 3.5rem;
+            color: #ff6b35;
+            text-shadow: 
+                3px 3px 0 #000,
+                0 0 20px #ff6b35,
+                0 0 40px #ff6b35;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+            line-height: 1.1;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 3px 3px 0 #000, 0 0 20px #ff6b35, 0 0 40px #ff6b35; }
+            to { text-shadow: 3px 3px 0 #000, 0 0 30px #ff6b35, 0 0 60px #ff6b35, 0 0 80px #ff6b35; }
+        }
+        
+        .subtitle {
+            font-family: Impact, 'Arial Black', sans-serif;
+            font-size: 1.4rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px #000;
+            margin-bottom: 15px;
+            animation: pulse 3s ease-in-out infinite;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .fundraiser-text {
+            font-size: 1.1rem;
+            color: #ffcc00;
+            text-shadow: 1px 1px 2px #000;
+            font-weight: bold;
+        }
+        
+        .prizes-section {
+            margin: 30px 0;
+            background: linear-gradient(145deg, rgba(255, 107, 53, 0.1), rgba(255, 204, 0, 0.1));
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .prizes-section::before {
+            content: '🦇';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            animation: bat-fly 4s ease-in-out infinite;
+        }
+        
+        @keyframes bat-fly {
+            0%, 100% { transform: translateX(0px) translateY(0px); }
+            25% { transform: translateX(-20px) translateY(-10px); }
+            50% { transform: translateX(-40px) translateY(0px); }
+            75% { transform: translateX(-20px) translateY(10px); }
+        }
+        
+        .prizes-title {
+            font-family: Impact, 'Arial Black', sans-serif;
+            font-size: 2rem;
+            color: #ff6b35;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px #000;
+            animation: shake 5s ease-in-out infinite;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0px); }
+            25% { transform: translateX(-2px); }
+            75% { transform: translateX(2px); }
+        }
+        
+        .prizes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .prize-item {
+            background: linear-gradient(145deg, #2a2a3e, #1a1a2e);
+            border: 2px solid #ff6b35;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            color: #ffffff;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px #000;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .prize-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .prize-item:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.4);
+            border-color: #ffcc00;
+        }
+        
+        .prize-item:hover::before {
+            left: 100%;
+        }
+        
+        .prize-emoji {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 8px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .pricing-section {
+            background: linear-gradient(145deg, #1a0033, #330066);
+            border: 3px solid #ffcc00;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(255, 204, 0, 0.3);
+        }
+        
+        .pricing-title {
+            font-family: Impact, 'Arial Black', sans-serif;
+            font-size: 2rem;
+            color: #ffcc00;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px #000;
+            animation: flicker 3s ease-in-out infinite;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .pricing-options {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .pricing-option {
+            background: linear-gradient(145deg, #ff6b35, #ff8c42);
+            color: #000;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-shadow: none;
+            box-shadow: 
+                0 5px 15px rgba(0, 0, 0, 0.3),
+                inset 0 2px 0 rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .pricing-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            border-color: #ffcc00;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #ffffff;
+            font-size: 1.1rem;
+            text-shadow: 1px 1px 2px #000;
+        }
+        
+        .contact-info {
+            background: linear-gradient(145deg, rgba(255, 107, 53, 0.3), rgba(255, 204, 0, 0.2));
+            border: 2px solid rgba(255, 204, 0, 0.6);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px #000, 0 0 8px rgba(0, 0, 0, 0.8);
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            font-family: Arial, sans-serif;
+        }
+        
+        .decorative-elements {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: float-decoration 6s ease-in-out infinite;
+        }
+        
+        @keyframes float-decoration {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(180deg); }
+        }
+        
+        .spider1 { top: 20px; left: 20px; animation-delay: 0s; }
+        .spider2 { top: 50px; right: 30px; animation-delay: 2s; }
+        .ghost1 { bottom: 100px; left: 30px; animation-delay: 1s; }
+        .pumpkin1 { bottom: 50px; right: 40px; animation-delay: 3s; }
+        
+        @media (max-width: 600px) {
+            .title { font-size: 2.5rem; }
+            .subtitle { font-size: 1.1rem; }
+            .flyer { padding: 25px; }
+            .pricing-options { flex-direction: column; align-items: center; }
+            .pricing-option { width: 100%; max-width: 250px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="flyer">
+        <div class="decorative-elements spider1">🕷️</div>
+        <div class="decorative-elements spider2">🕸️</div>
+        <div class="decorative-elements ghost1">👻</div>
+        <div class="decorative-elements pumpkin1">🎃</div>
+        
+        <div class="header">
+            <h1 class="title">SPOOKY<br>RAFFLE</h1>
+            <h2 class="subtitle">TERRIFYINGLY GOOD PRIZES!</h2>
+            <p class="fundraiser-text">Student Council Fundraiser</p>
+        </div>
+        
+        <div class="prizes-section">
+            <h3 class="prizes-title">HAUNTING PRIZES</h3>
+            <div class="prizes-grid">
+                <div class="prize-item">
+                    <span class="prize-emoji">🍭</span>
+                    Sweet Candy
+                </div>
+                <div class="prize-item">
+                    <span class="prize-emoji">🏚️</span>
+                    Haunted House Tickets
+                </div>
+                <div class="prize-item">
+                    <span class="prize-emoji">🎬</span>
+                    Movie Tickets
+                </div>
+                <div class="prize-item">
+                    <span class="prize-emoji">🎼</span>
+                    Phoenix Symphony Tickets
+                </div>
+                <div class="prize-item">
+                    <span class="prize-emoji">🎃</span>
+                    Halloween Items
+                </div>
+                <div class="prize-item">
+                    <span class="prize-emoji">✨</span>
+                    And More!
+                </div>
+            </div>
+        </div>
+        
+        <div class="pricing-section">
+            <h3 class="pricing-title">TICKET PRICES</h3>
+            <div class="pricing-options">
+                <a href="https://cash.app/$NiftyNick83" class="pricing-option" target="_blank">
+                    $1 = 1 Ticket
+                </a>
+                <a href="https://cash.app/$NiftyNick83/5" class="pricing-option" target="_blank">
+                    $5 = 10 Tickets
+                </a>
+                <a href="https://cash.app/$NiftyNick83/10" class="pricing-option" target="_blank">
+                    $10 = 25 Tickets
+                </a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>Support Your Student Council!</strong></p>
+            <div class="contact-info">
+                Buy your tickets today and help fund student activities!<br>
+                <strong>Click the buttons above to pay with Cash App!</strong><br>
+                Cash App: <strong>$NiftyNick83</strong>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Add some spooky interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const prizeItems = document.querySelectorAll('.prize-item');
+            const pricingOptions = document.querySelectorAll('.pricing-option');
+            
+            // Add click effects to prize items
+            prizeItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.1) rotate(5deg)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+            
+            // Add click effects to pricing options
+            pricingOptions.forEach(option => {
+                option.addEventListener('click', function(e) {
+                    this.style.background = 'linear-gradient(145deg, #ffcc00, #ff6b35)';
+                    setTimeout(() => {
+                        this.style.background = '';
+                    }, 300);
+                });
+            });
+            
+            // Add random floating emojis
+            setInterval(createFloatingEmoji, 3000);
+            
+            function createFloatingEmoji() {
+                const emojis = ['🦇', '👻', '🎃', '🕷️', '🍭'];
+                const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+                const element = document.createElement('div');
+                element.textContent = emoji;
+                element.style.position = 'fixed';
+                element.style.left = Math.random() * window.innerWidth + 'px';
+                element.style.top = window.innerHeight + 'px';
+                element.style.fontSize = '2rem';
+                element.style.pointerEvents = 'none';
+                element.style.zIndex = '1000';
+                element.style.transition = 'all 4s linear';
+                
+                document.body.appendChild(element);
+                
+                setTimeout(() => {
+                    element.style.top = '-100px';
+                    element.style.transform = 'rotate(360deg)';
+                }, 100);
+                
+                setTimeout(() => {
+                    document.body.removeChild(element);
+                }, 4000);
+            }
+        });
+    </script>
+</body>
+</html>
